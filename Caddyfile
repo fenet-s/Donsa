@@ -1,0 +1,4 @@
+# Replace with your domain before enabling Caddy in docker-compose.yml
+{$DOMAIN:localhost} {
+    reverse_proxy donsa:3001
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --donsa-primary: #123D32;
+  --donsa-secondary: #28785A;
+  --donsa-tint: #E6F2EA;
+  --donsa-bg: #F8F8F4;
+  --donsa-text: #222A26;
+  --donsa-gold: #D6A54B;
+  --donsa-gold-tint: #FAF2DF;
+  --donsa-obsidian: #111614;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  background-color: var(--donsa-bg);
+  background-image:
+    radial-gradient(at 10% 0%, rgba(214, 165, 75, 0.10) 0px, transparent 45%),
+    radial-gradient(at 92% 12%, rgba(18, 61, 50, 0.06) 0px, transparent 40%);
+  background-attachment: fixed;
+  color: var(--donsa-text);
+}
+
+.font-display {
+  font-family: "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
+}
+
+/* Signature Ethiopian Tibeb-inspired geometric accent strip */
+.tibeb-strip {
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #D6A54B 0px,
+    #D6A54B 18px,
+    #123D32 18px,
+    #123D32 28px,
+    #F8F8F4 28px,
+    #F8F8F4 32px,
+    #28785A 32px,
+    #28785A 42px
+  );
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: fadeInUp 0.28s ease-out both;
+}

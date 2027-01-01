@@ -1,0 +1,40 @@
+services:
+  donsa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: donsa-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOST: 0.0.0.0
+      DATABASE_URL: /data/donsa.db
+      STORAGE_DIR: /uploads
+    volumes:
+      - donsa_data:/data
+      - donsa_uploads:/uploads
+
+  # Optional automatic HTTPS reverse proxy for VPS deployment (set DOMAIN in .env and uncomment)
+  # caddy:
+  #   image: caddy:2-alpine
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - donsa
+
+volumes:
+  donsa_data:
+  donsa_uploads:
+  # caddy_data:
+  # caddy_config:

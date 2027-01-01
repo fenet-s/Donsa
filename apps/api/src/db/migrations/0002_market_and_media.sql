@@ -1,0 +1,1 @@
+ALTER TABLE businesses ADD COLUMN list_in_directory INTEGER NOT NULL DEFAULT 0;

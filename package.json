@@ -1,0 +1,24 @@
+{
+  "name": "donsa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Donsa - Ethiopian Small Business Operating Platform",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @donsa/api dev",
+    "dev:web": "pnpm --filter @donsa/web dev",
+    "build": "pnpm --filter @donsa/shared build && pnpm --filter @donsa/api build && pnpm --filter @donsa/web build",
+    "test": "pnpm --filter @donsa/shared test && pnpm --filter @donsa/api test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}
